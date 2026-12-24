@@ -6,7 +6,7 @@ Writes  */outputs/wristband_<ID>.csv          one row per assembly
         */outputs/wristband_windows_<ID>.csv  one row per 10-s window of the baseline and of the process
         */outputs/wristband_<ID>.json         data quality, baseline, level relative to rest, trends and checks
         */outputs/wristband_<ID>.png          control plot of the whole recording
-Usage   python3 tools/wristband.py [participant ...]     (no arguments = all participants, about 20 s)
+Usage   python3 wristband.py [participant ...]     (no arguments = all participants, about 20 s)
 
 Times are on the clock of the wristband (Unix time). EEG time = wristband time - wristband_minus_eeg_s (summary_<ID>.json).
 """
@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
 DATA_ROOT = Path(os.environ.get("EEG_DATA_ROOT") or (PROJECT / "data_root.txt").read_text(encoding="utf-8").strip())
-PARTICIPANTS = json.loads((PROJECT / "tools" / "participants.json").read_text())
+PARTICIPANTS = json.loads(Path(__file__).resolve().with_name("participants.json").read_text())
 WORKERS = 6
 
 # Settings. The same values apply to every participant -------------------------------------------------------------------

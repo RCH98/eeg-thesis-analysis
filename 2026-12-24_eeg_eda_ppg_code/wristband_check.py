@@ -10,7 +10,7 @@ markers and tags, and computes every value again with other methods:
 Values with the same definition must agree to rounding. Heart rate and RMSSD use another detector, so they must agree closely.
 
 Writes  group_results/wristband_check.txt
-Usage   python3 tools/wristband_check.py     (about 1 minute)
+Usage   python3 wristband_check.py     (about 1 minute)
 """
 import io
 import json
@@ -26,7 +26,7 @@ from scipy.stats import chi2
 
 A = Path(__file__).resolve().parents[1]
 ROOT = Path((A / "data_root.txt").read_text(encoding="utf-8").strip())
-P = json.loads((A / "tools" / "participants.json").read_text())
+P = json.loads(Path(__file__).resolve().with_name("participants.json").read_text())
 INDICATORS = ["Frontal theta", "Parietal alpha", "Occipital alpha", "Theta/alpha ratio", "Engagement index", "Fatigue index"]
 EXACT = ["EDA level", "SCR rate", "SCR amplitude"]
 

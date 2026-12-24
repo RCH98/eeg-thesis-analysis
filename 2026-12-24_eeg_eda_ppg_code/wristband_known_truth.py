@@ -6,7 +6,7 @@ standard deviation of the pulse signal recorded at the same moment of the proces
 wristband.py, and the values of the accepted windows are compared with the truth.
 
 Writes  group_results/wristband_known_truth.csv (one row per 10-s window)
-Usage   python3 tools/wristband_known_truth.py     (about 20 s)
+Usage   python3 wristband_known_truth.py     (about 20 s)
 """
 from concurrent.futures import ProcessPoolExecutor
 

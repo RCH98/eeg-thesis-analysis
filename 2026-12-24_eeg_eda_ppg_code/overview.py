@@ -1,6 +1,6 @@
 """Combine the per-participant summaries (outputs/summary_<ID>.json) into one overview table.
 
-Usage:  python3 tools/overview.py            (searches every notebook folder of the project)
+Usage:  python3 overview.py            (searches every notebook folder of the project)
 Writes: overview_participants.csv in the project folder and prints a compact table.
 """
 from pathlib import Path

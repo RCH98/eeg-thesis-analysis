@@ -11,24 +11,32 @@ No raw data are stored here. The recordings stay in the shared project folder, a
 | Path | What it is |
 |---|---|
 | `01_eeg_exploration_and_preprocessing.ipynb` | First exploration of one recording |
+| `2026-12-10_eeg_notebooks/` | EEG notebooks of four participants, version of 10 December 2026 (older than the scripts) |
+| `2026-12-24_eeg_eda_ppg_code/` | The analysis scripts for EEG, EDA and PPG, listed below |
 | `Four participants/`, `Participants 05-38/` | One executed notebook per participant, and `outputs/` with its results |
-| `tools/build_notebook.py` | Template of the participant notebooks: every processing step, with its justification |
-| `tools/participants.json` | EEG export and corrected tags used for each participant |
-| `tools/rerun_all.py` | Rebuilds and runs the notebooks |
-| `tools/group_analysis.py` | Group tables and figures, including those of the thesis |
-| `tools/overview.py` | One line per participant (`overview_participants.csv`) |
-| `tools/wristband.py` | Skin conductance, heart rate, RMSSD and hand motion of every participant, on the same segments as the EEG |
-| `tools/wristband_known_truth.py` | Test of heart rate and RMSSD on signals whose true values are known; sets the quality limit of RMSSD |
-| `tools/wristband_group.py` | Group statistics of the wristband, relation with the EEG, comparison of the signals; thesis tables and figures |
-| `tools/wristband_check.py` | Second, independent implementation, from the raw `.avro` files; compares its results with the saved ones |
 | `group_results/` | Group tables, standard plots of all participants, and every number quoted in the thesis (`report_numbers.txt` for the EEG, `wristband_numbers.txt` for the wristband and the comparison of the signals) |
+
+Scripts in `2026-12-24_eeg_eda_ppg_code/`:
+
+| File | What it does |
+|---|---|
+| `build_notebook.py` | Template of the participant notebooks: every processing step, with its justification |
+| `participants.json` | EEG export and corrected tags used for each participant |
+| `rerun_all.py` | Rebuilds and runs the notebooks |
+| `group_analysis.py` | Group tables and figures, including those of the thesis |
+| `overview.py` | One line per participant (`overview_participants.csv`) |
+| `wristband.py` | Skin conductance, heart rate, RMSSD and hand motion of every participant, on the same segments as the EEG |
+| `wristband_known_truth.py` | Test of heart rate and RMSSD on signals whose true values are known; sets the quality limit of RMSSD |
+| `wristband_group.py` | Group statistics of the wristband, relation with the EEG, comparison of the signals; thesis tables and figures |
+| `wristband_check.py` | Second, independent implementation, from the raw `.avro` files; compares its results with the saved ones |
 
 ## How to run
 
 1. Install Python 3.9 or later with NumPy, pandas, SciPy, Matplotlib, openpyxl, Jupyter and nbconvert.
 2. Write the path of the shared project folder (the one with `Database_EEG` and `Database Empatica EDA PPG`) in a text file
-   named `data_root.txt` in this folder, or in the environment variable `EEG_DATA_ROOT`.
-3. EEG: run `python3 tools/rerun_all.py` (about 6 minutes), then `python3 tools/group_analysis.py` and `python3 tools/overview.py`.
+   named `data_root.txt` next to this README, or in the environment variable `EEG_DATA_ROOT`.
+3. EEG: in the folder `2026-12-24_eeg_eda_ppg_code`, run `python3 rerun_all.py` (about 6 minutes), then `python3 group_analysis.py`
+   and `python3 overview.py`.
 4. Wristband, after the EEG (about 1.5 minutes in all): run `wristband.py`, `wristband_known_truth.py`, `wristband_group.py` and
    `wristband_check.py` in this order. The last one must end with `ALL CHECKS PASSED`. If the shared folder is on OneDrive, make
    its files available offline first.
